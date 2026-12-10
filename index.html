@@ -791,6 +791,15 @@ body.dark-mode {
 </head>
 <body>
 
+<script>
+(function () {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+})();
+</script>
 
 <div class="sidebar">
 
@@ -1643,13 +1652,10 @@ function toggleTheme() {
   }
 
 }
-let savedTheme = localStorage.getItem("theme");
-
 let themeButton = document.getElementById("themeButton");
 
-if (savedTheme === "dark") {
+if (document.body.classList.contains("dark-mode")) {
 
-    document.body.classList.add("dark-mode");
     themeButton.innerText = "☀️ Light Mode";
 
 } else {
